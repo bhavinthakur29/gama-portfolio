@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GAMA – Ganesha Academy of Martial Arts
 
-## Getting Started
+Parent organisation website for **Ganesha Academy of Martial Arts (GAMA)**, Jammu.
+Branch academies (e.g. **KAMA – Kishtwar**) live in their own projects and are hosted on subdomains.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router) + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com) (Radix)
+- [Framer Motion](https://www.framer.com/motion/) for animations
+- [lucide-react](https://lucide.dev) for icons
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then edit values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text, numbers, phone numbers, hours, programs, branches, FAQs and testimonials are in
+[`src/lib/site.ts`](src/lib/site.ts). Photos go in `public/gallery/`, then set the `src`
+for each item in the `gallery` array.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├─ app/                 # layout, page, global styles
+├─ components/
+│  ├─ ui/               # shadcn components
+│  ├─ motion/           # Reveal, Counter
+│  └─ sections/         # Hero, Programs, Branches, Gallery, ...
+└─ lib/site.ts          # all site content
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Branches and subdomains
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Site            | Repo       | Domain                |
+| --------------- | ---------- | --------------------- |
+| Parent (this)   | `gama-web` | `gama.yourdomain.com` |
+| KAMA (Kishtwar) | `kama-web` | `kama.yourdomain.com` |
 
-## Deploy on Vercel
+Each branch is a separate Next.js project deployed to its own subdomain. To list a new branch on the parent site,
+add it to the `branches` array in `src/lib/site.ts` and set its URL via an environment variable.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitHub and import it in Vercel.
+2. Add the variables from `.env.example` in **Project → Settings → Environment Variables**.
+3. Add your domain in **Project → Settings → Domains**, and point a `CNAME` record at Vercel.
+
+## Scripts
+
+| Command         | Description          |
+| --------------- | -------------------- |
+| `npm run dev`   | Start dev server     |
+| `npm run build` | Production build     |
+| `npm run start` | Run production build |
+| `npm run lint`  | Lint                 |

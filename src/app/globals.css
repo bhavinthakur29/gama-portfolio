@@ -1,26 +1,124 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", Impact, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dark is the default (same palette as the original site) */
+:root {
+  --radius: 0.125rem;
+  --background: #0b0b0d;
+  --foreground: #f4f1ec;
+  --card: #151519;
+  --card-foreground: #f4f1ec;
+  --popover: #151519;
+  --popover-foreground: #f4f1ec;
+  --primary: #e0262f;
+  --primary-foreground: #ffffff;
+  --secondary: #151519;
+  --secondary-foreground: #f4f1ec;
+  --muted: #151519;
+  --muted-foreground: #a7a3a0;
+  --accent: #1d1d22;
+  --accent-foreground: #f4f1ec;
+  --destructive: #e0262f;
+  --border: #2a2a30;
+  --input: #2a2a30;
+  --ring: #d9a93b;
+  --gold: #d9a93b;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #faf7f2;
+    --foreground: #16161a;
+    --card: #ffffff;
+    --card-foreground: #16161a;
+    --popover: #ffffff;
+    --popover-foreground: #16161a;
+    --primary: #c91d26;
+    --secondary: #ffffff;
+    --secondary-foreground: #16161a;
+    --muted: #ffffff;
+    --muted-foreground: #5d5a57;
+    --accent: #f0ebe3;
+    --accent-foreground: #16161a;
+    --destructive: #c91d26;
+    --border: #e5dfd6;
+    --input: #e5dfd6;
+    --gold: #a97c14;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* angled "martial arts" button cut */
+@utility btn-cut {
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+/* subtle grid backdrop */
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
