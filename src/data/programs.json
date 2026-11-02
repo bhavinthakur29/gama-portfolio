@@ -1,0 +1,32 @@
+[
+    {
+        "title": "Taekwon-Do",
+        "desc": "Kicks, patterns, sparring and belt grading, with preparation for tournaments.",
+        "icon": "Swords"
+    },
+    {
+        "title": "Kalaripayattu",
+        "desc": "Ancient Indian martial art focusing on weapons, fluid movements, flexibility and combat techniques.",
+        "icon": "Flame"
+    },
+    {
+        "title": "Self Defense",
+        "desc": "Practical techniques to stay safe, especially valuable for girls and women.",
+        "icon": "ShieldCheck"
+    },
+    {
+        "title": "Ju-Jitsu",
+        "desc": "Grappling, joint locks, throws and ground-fighting techniques for effective self-defense.",
+        "icon": "Zap"
+    },
+    {
+        "title": "Fitness",
+        "desc": "Strength, flexibility, stamina and balance, built through every session.",
+        "icon": "Dumbbell"
+    },
+    {
+        "title": "Competition",
+        "desc": "Coaching for district, state and national events.",
+        "icon": "Trophy"
+    }
+]

@@ -1,7 +1,10 @@
+// src/components/footer.tsx
 import { Container } from "@/components/section";
 import { branches, nav, site } from "@/lib/site";
 
-export function Footer() {
+export async function Footer() {
+  "use cache";
+
   return (
     <footer className="border-t py-12">
       <Container className="grid gap-10 md:grid-cols-3">
@@ -57,8 +60,21 @@ export function Footer() {
           </ul>
         </div>
       </Container>
-      <Container className="mt-10 border-t pt-6 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {site.name}. All rights reserved.
+      <Container className="mt-10 flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
+        <p>
+          Developed by{" "}
+          <a
+            href="https://teksquad.tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-foreground transition-colors hover:text-gold"
+          >
+            TekSquad
+          </a>
+        </p>
       </Container>
     </footer>
   );

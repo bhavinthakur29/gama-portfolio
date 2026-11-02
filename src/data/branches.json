@@ -1,0 +1,29 @@
+[
+    {
+        "slug": "kama",
+        "name": "Kishtwar Academy of Martial Arts",
+        "short": "KAMA",
+        "location": "Hatta, Kishtwar, J&K",
+        "blurb": "",
+        "phone": "+91 9797-688095",
+        "url": "https://kama.gama.in"
+    },
+    {
+        "slug": "satwari",
+        "name": "GAMA Satwari",
+        "short": "",
+        "location": "Satwari, Jammu, J&K",
+        "blurb": "",
+        "phone": "+91 7889-599851",
+        "url": "#"
+    },
+    {
+        "slug": "gangyal",
+        "name": "GAMA Gangyal",
+        "short": "",
+        "location": "Gangyal, Jammu, J&K",
+        "blurb": "",
+        "phone": "+91 7889-881087",
+        "url": "#"
+    }
+]

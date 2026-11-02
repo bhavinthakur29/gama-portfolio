@@ -15,38 +15,6 @@ export function Branches() {
         lead="Every GAMA branch follows the same syllabus, values and standards. Find the one nearest you."
       />
       <div className="grid gap-5 md:grid-cols-2">
-        {/* flagship */}
-        <motion.article
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden border bg-background p-8"
-        >
-          <span
-            aria-hidden
-            className="absolute -bottom-6 -right-2 font-display text-[9rem] font-extrabold leading-none opacity-[0.05]"
-          >
-            {site.short}
-          </span>
-          <span className="text-xs uppercase tracking-[0.2em] text-gold">
-            Main academy
-          </span>
-          <h3 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-wide">
-            {site.name}
-          </h3>
-          <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-primary" /> Shastri
-            Nagar, Jammu
-          </p>
-          <a
-            href="#contact"
-            className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wider text-gold"
-          >
-            Contact us <ArrowUpRight className="size-4" />
-          </a>
-        </motion.article>
-
         {branches.map((b, i) => {
           const live = b.url !== "#";
           return (
@@ -55,7 +23,7 @@ export function Branches() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * (i + 1) }}
+              transition={{ duration: 0.6, delay: 0.1 * i }}
               whileHover={{ y: -4 }}
               className="group relative overflow-hidden border bg-background p-8"
             >
@@ -66,7 +34,7 @@ export function Branches() {
                 {b.short}
               </span>
               <span className="text-xs uppercase tracking-[0.2em] text-gold">
-                Branch
+                {i === 0 ? "Main academy" : "Branch"}
               </span>
               <h3 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-wide">
                 {b.name}
@@ -88,7 +56,7 @@ export function Branches() {
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wider text-gold"
                 >
-                  Visit {b.short} website
+                  Visit {b.short} website{" "}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               ) : (

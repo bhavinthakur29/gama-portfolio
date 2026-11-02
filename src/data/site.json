@@ -1,0 +1,105 @@
+{
+    "name": "Ganesha Academy of Martial Arts",
+    "short": "GAMA",
+    "tagline": "Martial Arts & Self Defense Academy in Jammu",
+    "description": "Ganesha Academy of Martial Arts (GAMA) in Jammu teaches Taekwon-Do, Tang Soo Do and self defense to children, teenagers and adults in a safe, disciplined environment.",
+    "phones": [
+        {
+            "label": "+91 96228 54515",
+            "tel": "+919622854515"
+        },
+        {
+            "label": "+91 70064 83815",
+            "tel": "+917006483815"
+        }
+    ],
+    "whatsapp": "919622854515",
+    "address": {
+        "lines": [
+            "Behind Gurudwara Baba Fateh Singh",
+            "Near Arora Book Palace",
+            "Sector 1, Shastri Nagar",
+            "Jammu, Jammu and Kashmir 180004",
+            "India"
+        ],
+        "mapsUrl": "https://www.google.com/maps/dir//GANESHA+ACADEMY+OF+MARTIAL+ARTS/@32.6901228,74.7752424,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x391e9b32f9fa62f5:0x3091dce2e6215ee9!2m2!1d74.8576436!2d32.6901497?entry=ttu",
+        "reviewUrl": "https://www.google.com/search?hl=en-IN&gl=in&q=GANESHA%20ACADEMY%20OF%20MARTIAL%20ARTS%2C%20Shastri%20Nagar%2C%20Jammu#lrd=0x391e9b32f9fa62f5:0x3091dce2e6215ee9,3",
+        "moreReviewsUrl": "https://www.google.com/search?hl=en-IN&gl=in&q=GANESHA%20ACADEMY%20OF%20MARTIAL%20ARTS%2C%20Shastri%20Nagar%2C%20Jammu#lrd=0x391e9b32f9fa62f5:0x3091dce2e6215ee9,1,,,,1"
+    },
+    "hours": [
+        {
+            "day": "Monday",
+            "time": "Closed"
+        },
+        {
+            "day": "Tuesday",
+            "time": "Closed"
+        },
+        {
+            "day": "Wednesday",
+            "time": "5:00 – 7:30 pm"
+        },
+        {
+            "day": "Thursday",
+            "time": "5:00 – 7:30 pm"
+        },
+        {
+            "day": "Friday",
+            "time": "5:00 – 7:30 pm"
+        },
+        {
+            "day": "Saturday",
+            "time": "5:00 – 7:30 pm"
+        },
+        {
+            "day": "Sunday",
+            "time": "5:00 – 7:30 pm"
+        }
+    ],
+    "nav": [
+        {
+            "label": "Home",
+            "href": "#home"
+        },
+        {
+            "label": "Programs",
+            "href": "#programs"
+        },
+        {
+            "label": "Branches",
+            "href": "#branches"
+        },
+        {
+            "label": "Gallery",
+            "href": "#gallery"
+        },
+        {
+            "label": "Testimonials",
+            "href": "#testimonials"
+        },
+        {
+            "label": "Why Us",
+            "href": "#why-us"
+        },
+        {
+            "label": "Contact",
+            "href": "#contact"
+        }
+    ],
+    "arts": [
+        "Taekwon-Do",
+        "Kalaripayattu",
+        "Self Defense",
+        "Ju-Jitsu",
+        "Fitness",
+        "Competition"
+    ],
+    "belts": [
+        "#f4f1ec",
+        "#f2d13a",
+        "#2e9b4e",
+        "#2c6fd6",
+        "#d4262e",
+        "#222222"
+    ]
+}

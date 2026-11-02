@@ -1,0 +1,42 @@
+{
+    "stats": [
+        {
+            "label": "Black Belts Produced",
+            "value": 100,
+            "suffix": "+"
+        },
+        {
+            "label": "Years of Experience",
+            "value": 15,
+            "suffix": "+"
+        },
+        {
+            "label": "Students Taught",
+            "value": 1000,
+            "suffix": "+"
+        },
+        {
+            "label": "Instructors Trained",
+            "value": 25,
+            "suffix": "+"
+        }
+    ],
+    "reasons": [
+        {
+            "title": "Skilled, friendly instructors",
+            "desc": "Experienced coaches who are supportive and approachable."
+        },
+        {
+            "title": "Confidence and discipline",
+            "desc": "Parents see the difference at home and at school within weeks."
+        },
+        {
+            "title": "Safe environment",
+            "desc": "Well-supervised classes for children, teenagers and adults."
+        },
+        {
+            "title": "Path to competition",
+            "desc": "Belt gradings, tournaments and selection trials for those who want them."
+        }
+    ]
+}
