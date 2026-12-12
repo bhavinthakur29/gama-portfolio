@@ -1,69 +1,58 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { Hero } from "@/components/sections/hero";
+import { Marquee } from "@/components/sections/marquee";
+import { Programs } from "@/components/sections/programs";
+import { Branches } from "@/components/sections/branches";
+import { Gallery } from "@/components/sections/gallery";
+import { WhyUs } from "@/components/sections/why-us";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Faq } from "@/components/sections/faq";
+import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/footer";
-import { CtaLink } from "@/components/cta-link";
-import { Section, SectionHeading } from "@/components/section";
-import { branches } from "@/lib/site";
+import { FloatingBar } from "@/components/floating-bar";
+import { site } from "@/lib/site";
 
-// The main academy is the home page, so it gets no page of its own
-const pages = branches.filter((b) => b.url === `/${b.slug}`);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  telephone: site.phones[0].tel,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Behind Gurudwara Baba Fateh Singh, Near Arora Book Palace, Sector 1, Shastri Nagar",
+    addressLocality: "Jammu",
+    addressRegion: "Jammu and Kashmir",
+    postalCode: "180004",
+    addressCountry: "IN",
+  },
+};
 
-export function generateStaticParams() {
-  return pages.map((b) => ({ slug: b.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const branch = pages.find((b) => b.slug === slug);
-  if (!branch) return {};
-  const title = `${branch.name} – ${branch.location}`;
-  const description = `${branch.name}, a GAMA martial arts branch in ${branch.location}.`;
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      images: "/opengraph-image.png",
-    },
-  };
-}
-
-export default async function BranchPage({ params }: PageProps<"/[slug]">) {
-  const { slug } = await params;
-  const branch = pages.find((b) => b.slug === slug);
-  if (!branch) notFound();
-
-  const digits = branch.phone?.replace(/\D/g, "");
-
+export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <main>
-        <Section>
-          <SectionHeading eyebrow="Branch" title={branch.name} />
-          <p className="flex items-center gap-2 text-muted-foreground">
-            <MapPin className="size-4 text-primary" /> {branch.location}
-          </p>
-          <p className="mt-4">{branch.blurb}</p>
-          {digits && (
-            <div className="mt-8 flex flex-wrap gap-4">
-              <CtaLink href={`tel:+${digits}`}>
-                <Phone className="mr-2 size-4" /> {branch.phone}
-              </CtaLink>
-              <CtaLink href={`https://wa.me/${digits}`} external variant="ink">
-                <MessageCircle className="mr-2 size-4" /> WhatsApp
-              </CtaLink>
-            </div>
-          )}
-        </Section>
+        <Hero />
+        <Marquee />
+        <Programs />
+        <Branches />
+        <Gallery />
+        <WhyUs />
+        <Testimonials />
+        <Faq />
+        <Contact />
       </main>
       <Footer />
+      <FloatingBar />
     </>
   );
 }
