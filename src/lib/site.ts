@@ -1,5 +1,4 @@
 import {
-  Award,
   Dumbbell,
   Flame,
   ShieldCheck,
@@ -23,7 +22,6 @@ const iconMap: Record<string, LucideIcon> = {
   ShieldCheck,
   Dumbbell,
   Trophy,
-  Award,
   Zap,
 };
 
@@ -57,16 +55,12 @@ export type Branch = {
 
 export const branches: Branch[] = branchesData;
 
-export type GalleryItem = {
+export const gallery: {
   alt: string;
   label: string;
-  src?: string;
-  href?: string;
+  src: string;
   className?: string;
-  mediaType?: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
-};
-
-export const gallery: GalleryItem[] = galleryData;
+}[] = galleryData;
 
 export const stats = whyUsData.stats;
 export const reasons = whyUsData.reasons;

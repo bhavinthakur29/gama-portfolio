@@ -3,13 +3,26 @@
         "alt": "Students training together",
         "label": "Training together",
         "src": "/gallery/1.jpg",
-        "href": "https://www.instagram.com/p/YOUR_POST_ID/",
         "className": "col-span-2 row-span-2"
     },
     {
         "alt": "Instructor demonstrating a kick",
         "label": "Technique",
-        "src": "/gallery/2.jpg",
-        "href": "https://www.instagram.com/p/YOUR_POST_ID/"
+        "src": "/gallery/2.webp"
+    },
+    {
+        "alt": "Students at a belt grading",
+        "label": "Belt grading",
+        "src": "/gallery/3.jpg"
+    },
+    {
+        "alt": "Students at a tournament",
+        "label": "Tournaments",
+        "src": "/gallery/4.webp"
+    },
+    {
+        "alt": "Self defense practice session",
+        "label": "Self defense",
+        "src": "/gallery/5.jpg"
     }
 ]

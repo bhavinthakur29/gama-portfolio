@@ -11,7 +11,6 @@ import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/footer";
 import { FloatingBar } from "@/components/floating-bar";
 import { site } from "@/lib/site";
-import { getGallery } from "@/lib/gallery";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -31,9 +30,7 @@ const jsonLd = {
   },
 };
 
-export default async function Home() {
-  const galleryItems = await getGallery(8);
-
+export default function Home() {
   return (
     <>
       <script
@@ -48,7 +45,7 @@ export default async function Home() {
         <Marquee />
         <Programs />
         <Branches />
-        <Gallery items={galleryItems} />
+        <Gallery />
         <WhyUs />
         <Testimonials />
         <Faq />
