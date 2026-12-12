@@ -24,7 +24,7 @@ export async function getGallery(limit = 8): Promise<GalleryItem[]> {
   if (!feedUrl) return gallery;
 
   try {
-    const res = await fetch(feedUrl);
+    const res = await fetch(feedUrl, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return gallery;
 
     const data = await res.json();
@@ -38,7 +38,7 @@ export async function getGallery(limit = 8): Promise<GalleryItem[]> {
       // Strip emojis and weird characters to prevent server/client hydration text mismatches
       const cleanText = firstLine
         .replace(
-          /([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD00-\uDDFF])/g,
+          /[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D]/gu,
           "",
         )
         .trim();

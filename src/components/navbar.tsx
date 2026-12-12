@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, Phone } from "lucide-react";
@@ -25,13 +26,13 @@ export function Navbar() {
       className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-lg"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="font-display text-2xl font-extrabold tracking-widest"
         >
           {site.short}
           <span className="text-primary">.</span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
           {nav.map((l) => (

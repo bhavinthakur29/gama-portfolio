@@ -5,6 +5,7 @@ import {
   ShieldCheck,
   Swords,
   Trophy,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ const iconMap: Record<string, LucideIcon> = {
   Dumbbell,
   Trophy,
   Award,
+  Zap,
 };
 
 export const site = {

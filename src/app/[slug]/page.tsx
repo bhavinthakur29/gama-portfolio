@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import { CtaLink } from "@/components/cta-link";
+import { Section, SectionHeading } from "@/components/section";
+import { branches } from "@/lib/site";
+
+// The main academy is the home page, so it gets no page of its own
+const pages = branches.filter((b) => b.url === `/${b.slug}`);
+
+export function generateStaticParams() {
+  return pages.map((b) => ({ slug: b.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const branch = pages.find((b) => b.slug === slug);
+  if (!branch) return {};
+  return {
+    title: `${branch.name} – ${branch.location}`,
+    description: `${branch.name}, a GAMA martial arts branch in ${branch.location}.`,
+  };
+}
+
+export default async function BranchPage({ params }: PageProps<"/[slug]">) {
+  const { slug } = await params;
+  const branch = pages.find((b) => b.slug === slug);
+  if (!branch) notFound();
+
+  const digits = branch.phone?.replace(/\D/g, "");
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Section>
+          <SectionHeading eyebrow="Branch" title={branch.name} />
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <MapPin className="size-4 text-primary" /> {branch.location}
+          </p>
+          <p className="mt-4">{branch.blurb}</p>
+          {digits && (
+            <div className="mt-8 flex flex-wrap gap-4">
+              <CtaLink href={`tel:+${digits}`}>
+                <Phone className="mr-2 size-4" /> {branch.phone}
+              </CtaLink>
+              <CtaLink href={`https://wa.me/${digits}`} external variant="ink">
+                <MessageCircle className="mr-2 size-4" /> WhatsApp
+              </CtaLink>
+            </div>
+          )}
+        </Section>
+      </main>
+      <Footer />
+    </>
+  );
+}

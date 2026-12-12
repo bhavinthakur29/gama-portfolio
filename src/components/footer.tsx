@@ -1,4 +1,5 @@
 // src/components/footer.tsx
+import Link from "next/link";
 import { Container } from "@/components/section";
 import { branches, nav, site } from "@/lib/site";
 
@@ -41,20 +42,13 @@ export async function Footer() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             {branches.map((b) => (
               <li key={b.slug}>
-                {b.url !== "#" ? (
-                  <a
-                    href={b.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-foreground"
-                  >
-                    {b.name} ({b.short})
-                  </a>
-                ) : (
-                  <span>
-                    {b.name} ({b.short})
-                  </span>
-                )}
+                <Link
+                  href={b.url || "/"}
+                  className="transition-colors hover:text-foreground"
+                >
+                  {b.name}
+                  {b.short && ` (${b.short})`}
+                </Link>
               </li>
             ))}
           </ul>
