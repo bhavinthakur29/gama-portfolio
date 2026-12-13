@@ -1,76 +1,90 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { CtaLink } from "@/components/cta-link";
-import { Section, SectionHeading } from "@/components/section";
-import { getContent } from "@/lib/content";
-
-// The main academy is the home page, so it gets no page of its own
-async function getBranchPages() {
-  const { branches } = await getContent();
-  return branches.filter((b) => !b.isMain);
-}
+import { FloatingBar } from "@/components/floating-bar";
+import { Faq } from "@/components/sections/faq";
+import { Gallery } from "@/components/sections/gallery";
+import {
+  Achievements,
+  Banner,
+  BranchProgrammes,
+  Instructors,
+  QuickFacts,
+  Reviews,
+  Strengths,
+  Timings,
+  Visit,
+} from "@/components/branch/sections";
+import { getBranch, getContent } from "@/lib/content";
+import { toDialNumber } from "@/lib/phone";
 
 export async function generateStaticParams() {
-  return (await getBranchPages()).map((b) => ({ slug: b.slug }));
+  const { branches } = await getContent();
+  // The main academy is the home page, so it gets no page of its own
+  return branches.filter((b) => !b.isMain).map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const branch = (await getBranchPages()).find((b) => b.slug === slug);
+  const branch = await getBranch(slug);
   if (!branch) return {};
-  const title = `${branch.name} – ${branch.location} | GAMA`;
+  const title = `${branch.name} – ${branch.location}`;
   const description =
-    branch.blurb ??
+    branch.intro ||
     `${branch.name}, a GAMA martial arts branch in ${branch.location}.`;
   return {
     title,
     description,
-    alternates: {
-      canonical: `/${branch.slug}`,
-    },
     openGraph: {
       title,
       description,
       type: "website",
+      images: "/opengraph-image.png",
     },
   };
 }
 
 export default async function BranchPage({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  const branch = (await getBranchPages()).find((b) => b.slug === slug);
+  const branch = await getBranch(slug);
   if (!branch) notFound();
 
-  const digits = branch.phone?.replace(/\D/g, "");
+  const phone = toDialNumber(branch.phone);
+  const whatsapp = toDialNumber(branch.whatsapp || branch.phone);
 
   return (
     <>
       <Navbar />
-      <main>
-        <Section>
-          <SectionHeading eyebrow="Branch" title={branch.name} />
-          <p className="flex items-center gap-2 text-muted-foreground">
-            <MapPin className="size-4 text-primary" /> {branch.location}
-          </p>
-          <p className="mt-4">{branch.blurb}</p>
-          {digits && (
-            <div className="mt-8 flex flex-wrap gap-4">
-              <CtaLink href={`tel:+${digits}`}>
-                <Phone className="mr-2 size-4" /> {branch.phone}
-              </CtaLink>
-              <CtaLink href={`https://wa.me/${digits}`} external variant="ink">
-                <MessageCircle className="mr-2 size-4" /> WhatsApp
-              </CtaLink>
-            </div>
-          )}
-        </Section>
+      {/* Backgrounds alternate by what is visible, so hidden sections leave no gaps */}
+      <main className="[&>section:nth-of-type(even)]:border-y [&>section:nth-of-type(even)]:bg-card">
+        {/* The order here is the order on every branch page */}
+        <Banner branch={branch} />
+        <QuickFacts branch={branch} />
+        <Timings batches={branch.batches} />
+        <BranchProgrammes programmes={branch.programmes} />
+        <Instructors instructors={branch.instructors} />
+        <Strengths strengths={branch.strengths} />
+        {branch.photos.length > 0 && (
+          <Gallery
+            photos={branch.photos}
+            accent={branch.short || branch.name}
+          />
+        )}
+        <Achievements achievements={branch.achievements} />
+        <Reviews branch={branch} />
+        <Visit branch={branch} />
+        {branch.faqs.length > 0 && <Faq items={branch.faqs} />}
       </main>
       <Footer />
+      {phone && whatsapp && (
+        <FloatingBar
+          tel={`+${phone}`}
+          whatsappUrl={`https://wa.me/${whatsapp}`}
+        />
+      )}
     </>
   );
 }
