@@ -17,6 +17,7 @@ import {
   Visit,
 } from "@/components/branch/sections";
 import { getBranch, getContent } from "@/lib/content";
+import { getPeople } from "@/lib/people";
 import { toDialNumber } from "@/lib/phone";
 
 export async function generateStaticParams() {
@@ -49,8 +50,22 @@ export async function generateMetadata({
 
 export default async function BranchPage({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  const branch = await getBranch(slug);
+  const [branch, people] = await Promise.all([getBranch(slug), getPeople()]);
   if (!branch) notFound();
+
+  // Everyone under "People" who teaches at or heads this branch
+  const teachers = people
+    .filter(
+      (p) =>
+        p.branches.some((b) => b.slug === slug) &&
+        p.roles.some((r) => r === "Instructor" || r === "Branch head"),
+    )
+    .map((p) => ({
+      name: p.name,
+      rank: p.rank ?? undefined,
+      note: p.note ?? undefined,
+      photo: p.photo ? { src: p.photo, position: "center" } : null,
+    }));
 
   const phone = toDialNumber(branch.phone);
   const whatsapp = toDialNumber(branch.whatsapp || branch.phone);
@@ -65,7 +80,9 @@ export default async function BranchPage({ params }: PageProps<"/[slug]">) {
         <QuickFacts branch={branch} />
         <Timings batches={branch.batches} />
         <BranchProgrammes programmes={branch.programmes} />
-        <Instructors instructors={branch.instructors} />
+        <Instructors
+          instructors={teachers.length ? teachers : branch.instructors}
+        />
         <Strengths strengths={branch.strengths} />
         {branch.photos.length > 0 && (
           <Gallery

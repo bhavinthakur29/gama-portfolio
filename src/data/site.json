@@ -94,10 +94,6 @@
     ],
     "nav": [
         {
-            "label": "Home",
-            "href": "/#home"
-        },
-        {
             "label": "Programs",
             "href": "/#programs"
         },
@@ -106,15 +102,15 @@
             "href": "/#branches"
         },
         {
+            "label": "People",
+            "href": "/#people"
+        },
+        {
             "label": "Gallery",
             "href": "/#gallery"
         },
         {
-            "label": "Why Us",
-            "href": "/#why-us"
-        },
-        {
-            "label": "Testimonials",
+            "label": "Reviews",
             "href": "/#testimonials"
         },
         {
