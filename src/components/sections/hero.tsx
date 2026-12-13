@@ -72,6 +72,7 @@ export function Hero() {
                 </motion.span>
               </span>
             ))}
+            <span className="sr-only"> – {site.tagline}</span>
           </h1>
 
           <motion.p

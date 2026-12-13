@@ -24,7 +24,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export const site = {
   ...siteData,
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? siteData.url,
 };
 
 export const waLink = (text = "") =>

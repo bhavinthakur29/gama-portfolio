@@ -1,22 +1,30 @@
 [
     {
-        "q": "What age can join?",
-        "a": "Children, teenagers and adults can join. Call us and we will place you in the right batch."
+        "q": "Which is the best martial arts academy in Shastri Nagar, Jammu?",
+        "a": "Ganesha Academy of Martial Arts (GAMA) in Sector 1, Shastri Nagar, Jammu has over 15 years of experience and has trained 1,000+ students and 100+ black belts in Taekwon-Do, Kalaripayattu, Ju-Jitsu, self defense, and calisthenics."
     },
     {
-        "q": "Are beginners welcome?",
-        "a": "Yes. Most students start from white belt with no experience."
+        "q": "Does GAMA Jammu offer self defense classes for girls and women?",
+        "a": "Yes. GAMA provides practical self defense training designed for girls and women in Jammu, focusing on situational awareness, escapes, grappling defense, and confidence in a safe, supervised environment."
     },
     {
-        "q": "Is it safe for children?",
-        "a": "Classes are supervised by trained instructors, with safety and respect taught from day one."
+        "q": "Where can I learn Kalaripayattu or Calisthenics in Jammu?",
+        "a": "Ganesha Academy of Martial Arts (GAMA) near Gurudwara Baba Fateh Singh in Shastri Nagar, Jammu offers structured coaching in traditional Kalaripayattu as well as bodyweight Calisthenics and functional fitness."
     },
     {
-        "q": "Do students compete?",
-        "a": "Yes. Students can take part in belt gradings, tournaments and selection trials."
+        "q": "What age can join martial arts classes at GAMA?",
+        "a": "Children, teenagers, and adults of all fitness levels can join. Call +91 96228 54515 or book a free trial class on WhatsApp to be placed in the right batch."
     },
     {
-        "q": "Which days are classes held?",
-        "a": "Wednesday to Sunday, 5:00 – 7:30 pm. The academy is closed on Monday and Tuesday."
+        "q": "Are beginners welcome at Ganesha Academy of Martial Arts?",
+        "a": "Yes. Most students start from white belt with zero prior martial arts or fitness experience."
+    },
+    {
+        "q": "Do students get opportunities to compete in tournaments?",
+        "a": "Yes. GAMA prepares students for official belt gradings as well as district, state, and national martial arts competitions and selection trials."
+    },
+    {
+        "q": "What are the class timings at GAMA Jammu?",
+        "a": "Classes run Monday to Friday from 5:00 pm to 7:30 pm. The academy is closed on Saturday and Sunday."
     }
 ]

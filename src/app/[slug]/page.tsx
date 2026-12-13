@@ -23,16 +23,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const branch = (await getBranchPages()).find((b) => b.slug === slug);
   if (!branch) return {};
-  const title = `${branch.name} – ${branch.location}`;
-  const description = `${branch.name}, a GAMA martial arts branch in ${branch.location}.`;
+  const title = `${branch.name} – ${branch.location} | GAMA`;
+  const description =
+    branch.blurb ??
+    `${branch.name}, a GAMA martial arts branch in ${branch.location}.`;
   return {
     title,
     description,
+    alternates: {
+      canonical: `/${branch.slug}`,
+    },
     openGraph: {
       title,
       description,
       type: "website",
-      images: "/opengraph-image.png",
     },
   };
 }

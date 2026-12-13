@@ -1,8 +1,25 @@
 {
     "name": "Ganesha Academy of Martial Arts",
     "short": "GAMA",
-    "tagline": "Martial Arts & Self Defense Academy in Jammu",
-    "description": "Ganesha Academy of Martial Arts (GAMA) in Jammu teaches Taekwon-Do, Tang Soo Do and self defense to children, teenagers and adults in a safe, disciplined environment.",
+    "url": "https://gama.tekbiz.dev",
+    "tagline": "Martial Arts, Self Defense & Calisthenics Academy in Jammu",
+    "description": "Ganesha Academy of Martial Arts (GAMA) in Shastri Nagar, Jammu offers expert training in Taekwon-Do, Kalaripayattu, Ju-Jitsu, self defense, fitness, and calisthenics for kids, teens, and adults. Book a free trial class today.",
+    "seo": {
+        "title": "Ganesha Academy of Martial Arts (GAMA) | Martial Arts & Self Defense in Jammu",
+        "metaDescription": "Join GAMA in Shastri Nagar, Jammu for Taekwon-Do, Kalaripayattu, Ju-Jitsu, women's self defense, fitness & calisthenics classes. All ages & beginners welcome. Free trial available.",
+        "keywords": [
+            "martial arts academy in Jammu",
+            "Taekwon-Do classes Jammu",
+            "self defense classes for women Jammu",
+            "Kalaripayattu training Jammu",
+            "Ju-Jitsu classes Jammu",
+            "calisthenics training Jammu",
+            "martial arts Shastri Nagar Jammu",
+            "Ganesha Academy of Martial Arts"
+        ],
+        "ogImage": "/og-image.jpg",
+        "locale": "en_IN"
+    },
     "phones": [
         {
             "label": "+91 96228 54515",
@@ -15,6 +32,15 @@
     ],
     "whatsapp": "919622854515",
     "address": {
+        "street": "Behind Gurudwara Baba Fateh Singh, Near Arora Book Palace, Sector 1, Shastri Nagar",
+        "city": "Jammu",
+        "region": "Jammu and Kashmir",
+        "postalCode": "180004",
+        "country": "IN",
+        "geo": {
+            "latitude": 32.6901497,
+            "longitude": 74.8576436
+        },
         "lines": [
             "Behind Gurudwara Baba Fateh Singh",
             "Near Arora Book Palace",
@@ -29,31 +55,41 @@
     "hours": [
         {
             "day": "Monday",
-            "time": "Closed"
+            "time": "5:00 – 7:30 pm",
+            "opens": "17:00",
+            "closes": "19:30"
         },
         {
             "day": "Tuesday",
-            "time": "Closed"
+            "time": "5:00 – 7:30 pm",
+            "opens": "17:00",
+            "closes": "19:30"
         },
         {
             "day": "Wednesday",
-            "time": "5:00 – 7:30 pm"
+            "time": "5:00 – 7:30 pm",
+            "opens": "17:00",
+            "closes": "19:30"
         },
         {
             "day": "Thursday",
-            "time": "5:00 – 7:30 pm"
+            "time": "5:00 – 7:30 pm",
+            "opens": "17:00",
+            "closes": "19:30"
         },
         {
             "day": "Friday",
-            "time": "5:00 – 7:30 pm"
+            "time": "5:00 – 7:30 pm",
+            "opens": "17:00",
+            "closes": "19:30"
         },
         {
             "day": "Saturday",
-            "time": "5:00 – 7:30 pm"
+            "time": "Closed"
         },
         {
             "day": "Sunday",
-            "time": "5:00 – 7:30 pm"
+            "time": "Closed"
         }
     ],
     "nav": [
@@ -92,6 +128,7 @@
         "Self Defense",
         "Ju-Jitsu",
         "Fitness",
+        "Calisthenics",
         "Competition"
     ],
     "belts": [

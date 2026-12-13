@@ -20,13 +20,13 @@
         "icon": "Zap"
     },
     {
-        "title": "Fitness",
-        "desc": "Strength, flexibility, stamina and balance, built through every session.",
-        "icon": "Dumbbell"
-    },
-    {
         "title": "Competition",
         "desc": "Coaching for district, state and national events.",
         "icon": "Trophy"
+    },
+    {
+        "title": "Calisthenics & Fitness",
+        "desc": "Bodyweight mastery, strength, flexibility, stamina and functional conditioning.",
+        "icon": "Dumbbell"
     }
 ]

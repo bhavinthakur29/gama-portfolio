@@ -13,14 +13,24 @@ const sans = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} – ${site.short}`,
-  description: site.description,
+  title: site.seo.title,
+  description: site.seo.metaDescription,
+  keywords: site.seo.keywords,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${site.name} – ${site.short}`,
-    description: site.description,
+    title: site.seo.title,
+    description: site.seo.metaDescription,
+    url: site.url,
     type: "website",
-    locale: "en_IN",
+    locale: site.seo.locale,
     siteName: site.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seo.title,
+    description: site.seo.metaDescription,
   },
 };
 
