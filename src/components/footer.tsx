@@ -1,10 +1,12 @@
 // src/components/footer.tsx
 import Link from "next/link";
 import { Container } from "@/components/section";
-import { branches, nav, site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 export async function Footer() {
   "use cache";
+  const { branches } = await getContent();
 
   return (
     <footer className="border-t py-12">
@@ -43,7 +45,7 @@ export async function Footer() {
             {branches.map((b) => (
               <li key={b.slug}>
                 <Link
-                  href={b.url || "/"}
+                  href={b.isMain ? "/" : `/${b.slug}`}
                   className="transition-colors hover:text-foreground"
                 >
                   {b.name}

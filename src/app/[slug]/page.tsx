@@ -5,30 +5,41 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CtaLink } from "@/components/cta-link";
 import { Section, SectionHeading } from "@/components/section";
-import { branches } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 // The main academy is the home page, so it gets no page of its own
-const pages = branches.filter((b) => b.url === `/${b.slug}`);
+async function getBranchPages() {
+  const { branches } = await getContent();
+  return branches.filter((b) => !b.isMain);
+}
 
-export function generateStaticParams() {
-  return pages.map((b) => ({ slug: b.slug }));
+export async function generateStaticParams() {
+  return (await getBranchPages()).map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const branch = pages.find((b) => b.slug === slug);
+  const branch = (await getBranchPages()).find((b) => b.slug === slug);
   if (!branch) return {};
+  const title = `${branch.name} – ${branch.location}`;
+  const description = `${branch.name}, a GAMA martial arts branch in ${branch.location}.`;
   return {
-    title: `${branch.name} – ${branch.location}`,
-    description: `${branch.name}, a GAMA martial arts branch in ${branch.location}.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: "/opengraph-image.png",
+    },
   };
 }
 
 export default async function BranchPage({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  const branch = pages.find((b) => b.slug === slug);
+  const branch = (await getBranchPages()).find((b) => b.slug === slug);
   if (!branch) notFound();
 
   const digits = branch.phone?.replace(/\D/g, "");

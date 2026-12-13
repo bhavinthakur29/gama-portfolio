@@ -4,9 +4,14 @@ import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { Section, SectionHeading } from "@/components/section";
 import { CtaLink } from "@/components/cta-link";
-import { site, testimonials } from "@/lib/site";
+import { site } from "@/lib/site";
+import type { Testimonial } from "@/lib/content";
 
-export function Testimonials() {
+export function Testimonials({
+  testimonials,
+}: {
+  testimonials: Testimonial[];
+}) {
   return (
     <Section id="testimonials">
       <SectionHeading

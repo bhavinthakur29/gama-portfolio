@@ -4,9 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { Section, SectionHeading } from "@/components/section";
-import { branches } from "@/lib/site";
+import type { Branch } from "@/lib/content";
 
-export function Branches() {
+export function Branches({ branches }: { branches: Branch[] }) {
   return (
     <Section id="branches" className="border-y bg-card">
       <SectionHeading
@@ -33,7 +33,7 @@ export function Branches() {
               {b.short}
             </span>
             <span className="text-xs uppercase tracking-[0.2em] text-gold">
-              {i === 0 ? "Main academy" : "Branch"}
+              {b.isMain ? "Main academy" : "Branch"}
             </span>
             <h3 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-wide">
               {b.name}
@@ -48,9 +48,9 @@ export function Branches() {
               </p>
             )}
             <p className="mt-4 max-w-md text-muted-foreground">{b.blurb}</p>
-            {b.url && (
+            {!b.isMain && (
               <Link
-                href={b.url}
+                href={`/${b.slug}`}
                 className="mt-6 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wider text-gold"
               >
                 View branch page{" "}

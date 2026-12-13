@@ -9,11 +9,8 @@ import {
 } from "lucide-react";
 
 import siteData from "@/data/site.json";
-import branchesData from "@/data/branches.json";
 import programsData from "@/data/programs.json";
 import faqsData from "@/data/faqs.json";
-import testimonialsData from "@/data/testimonials.json";
-import galleryData from "@/data/gallery.json";
 import whyUsData from "@/data/why-us.json";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -43,26 +40,6 @@ export const programs: { title: string; desc: string; icon: LucideIcon }[] =
     icon: iconMap[p.icon] ?? Swords,
   }));
 
-export type Branch = {
-  slug: string;
-  name: string;
-  short: string;
-  location: string;
-  blurb?: string;
-  phone?: string;
-  url: string;
-};
-
-export const branches: Branch[] = branchesData;
-
-export const gallery: {
-  alt: string;
-  label: string;
-  src: string;
-  className?: string;
-}[] = galleryData;
-
 export const stats = whyUsData.stats;
 export const reasons = whyUsData.reasons;
-export const testimonials = testimonialsData;
 export const faqs = faqsData;

@@ -11,6 +11,7 @@ import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/footer";
 import { FloatingBar } from "@/components/floating-bar";
 import { site } from "@/lib/site";
+import { getContent } from "@/lib/content";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,7 +31,9 @@ const jsonLd = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const { branches, gallery, testimonials } = await getContent();
+
   return (
     <>
       <script
@@ -44,10 +47,10 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Programs />
-        <Branches />
-        <Gallery />
+        <Branches branches={branches} />
+        <Gallery photos={gallery} />
         <WhyUs />
-        <Testimonials />
+        <Testimonials testimonials={testimonials} />
         <Faq />
         <Contact />
       </main>
