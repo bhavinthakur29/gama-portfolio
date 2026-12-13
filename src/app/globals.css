@@ -67,29 +67,6 @@
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: #faf7f2;
-    --foreground: #16161a;
-    --card: #ffffff;
-    --card-foreground: #16161a;
-    --popover: #ffffff;
-    --popover-foreground: #16161a;
-    --primary: #c91d26;
-    --secondary: #ffffff;
-    --secondary-foreground: #16161a;
-    --muted: #ffffff;
-    --muted-foreground: #5d5a57;
-    --accent: #f0ebe3;
-    --accent-foreground: #16161a;
-    --destructive: #c91d26;
-    --border: #e5dfd6;
-    --input: #e5dfd6;
-    --gold: #a97c14;
-    color-scheme: light;
-  }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
